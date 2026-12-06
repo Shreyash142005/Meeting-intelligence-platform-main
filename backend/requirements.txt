@@ -1,0 +1,25 @@
+fastapi==0.115.6              # newer Starlette: FileResponse supports Range (audio seeking)
+uvicorn[standard]==0.32.1
+faster-whisper==1.1.1         # >=1.1.0 adds BatchedInferencePipeline (2-4x faster)
+# pyannote.audio 3.3.1 relies on torchaudio's pre-2.6 loading API.
+# WINDOWS + NVIDIA GPU: pip installs a CPU-only torch from PyPI. For GPU run once:
+#   pip uninstall -y torch torchaudio
+#   pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+# (this also ships the cuBLAS/cuDNN DLLs that faster-whisper needs)
+torch==2.5.1
+torchaudio==2.5.1
+# pyannote.audio 3.3.1 passes use_auth_token to huggingface_hub.
+huggingface-hub<1.0
+pyannote.audio==3.3.1
+numpy<2
+matplotlib
+google-generativeai==0.8.1
+aiomysql==0.2.0           # MySQL driver (async)
+cryptography>=42          # needed by MySQL 8 password authentication
+python-multipart==0.0.20      # much faster multipart parsing for 100 MB uploads
+python-dotenv==1.0.1
+imageio-ffmpeg==0.5.1         # bundled ffmpeg: MP4 -> audio, one-pass decode
+pytest==8.3.3
+pytest-asyncio==0.24.0
+aiosmtpd>=1.4             # tests: a local fake SMTP server
+httpx==0.27.2
