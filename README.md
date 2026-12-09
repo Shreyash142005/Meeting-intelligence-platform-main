@@ -427,7 +427,7 @@ Contributions are welcome! 🙌
 
 ## 📄 License
 
-Released under the **MIT License** 📜.
+All rights remain with the author.
 
 ---
 
